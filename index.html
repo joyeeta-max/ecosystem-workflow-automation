@@ -28,11 +28,20 @@
   .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
 
   header{
+    position:relative;
     text-align:center;
     padding:64px 24px 48px;
     background:linear-gradient(180deg,var(--accent-soft),transparent);
     border-bottom:1px solid var(--border);
     margin-bottom:56px;
+  }
+  .brand-logo{
+    position:absolute;
+    top:20px;
+    right:24px;
+    width:clamp(72px,16vw,128px);
+    height:auto;
+    display:block;
   }
   header .eyebrow{
     display:inline-block;
@@ -61,6 +70,22 @@
     margin:0 auto;
   }
 
+  /* ---- shared tool icon styles ---- */
+  .tool-icon{width:28px;height:28px;flex-shrink:0;}
+  .tool-icon-sm{width:18px;height:18px;flex-shrink:0;vertical-align:-4px;margin-right:6px;}
+  .tool-step{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .tool-step span{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);}
+  .mini-arrow{color:var(--line);font-size:15px;padding:0 1px 12px;}
+  .tool-flow{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    gap:4px;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--border);
+  }
+
   /* ---- flowchart ---- */
   .flow{
     display:flex;
@@ -76,19 +101,97 @@
     text-align:center;
     width:100%;
   }
-  .node h2, .node h3{font-size:18px;font-weight:700;margin-bottom:4px;}
+  .node h2, .node h3{font-size:18px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;justify-content:center;}
   .node p{color:var(--muted);font-size:14px;}
 
-  .staged{max-width:420px;}
+  /* ---- source inputs merging into the staged model ---- */
+  .inputs-row{
+    width:100%;
+    max-width:760px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    position:relative;
+    padding-bottom:44px;
+  }
+  .inputs-row::after{
+    content:"";
+    position:absolute;
+    bottom:44px;
+    left:16.6667%;
+    right:16.6667%;
+    height:2px;
+    background:var(--line);
+  }
+  .input-cell{position:relative;}
+  .input-cell::after{
+    content:"";
+    position:absolute;
+    bottom:-44px;
+    left:50%;
+    width:2px;
+    height:44px;
+    background:var(--line);
+    transform:translateX(-50%);
+  }
+  .input-node{
+    border:1.5px dashed var(--line);
+    background:#fbfbfe;
+    border-radius:12px;
+    padding:14px 12px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    box-shadow:none;
+  }
+
+  .staged{max-width:460px;}
+  .stage-stepper{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:14px;
+  }
+  .stage-stepper .pill{
+    font-size:11px;
+    font-weight:700;
+    padding:5px 10px;
+    border-radius:20px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  .stage-stepper .sep{color:var(--line);font-size:12px;}
+  .staged .tool-flow{border-top:1px dashed var(--border);justify-content:center;}
 
   .tracker{
-    max-width:460px;
+    position:relative;
+    max-width:480px;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     border:none;
     color:#fff;
   }
   .tracker h2{font-size:21px;}
   .tracker p{color:rgba(255,255,255,0.85);}
+  .automation-badge{
+    position:absolute;
+    top:-15px;
+    right:18px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    background:#fff;
+    color:var(--accent);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:5px 12px 5px 7px;
+    font-size:11px;
+    font-weight:700;
+    box-shadow:var(--shadow);
+  }
+  .automation-badge .tool-icon-sm{margin-right:0;}
 
   /* generic straight connector: line + arrowhead */
   .connector{
@@ -112,12 +215,13 @@
   /* branch: trunk down from tracker, then splits into 3 */
   .outputs-row{
     width:100%;
-    max-width:860px;
+    max-width:900px;
     display:grid;
     grid-template-columns:repeat(3,1fr);
     position:relative;
     padding-top:44px;
     row-gap:24px;
+    column-gap:18px;
   }
   .outputs-row::before{
     content:"";
@@ -132,7 +236,7 @@
     position:relative;
     display:flex;
     justify-content:center;
-    padding:0 14px;
+    padding:0 6px;
   }
   .output-cell::before{
     content:"";
@@ -155,7 +259,7 @@
     border-right:6px solid transparent;
     border-top:9px solid var(--line);
   }
-  .output{max-width:260px;}
+  .output{max-width:280px;}
   .output .tag{
     display:inline-block;
     font-size:11px;
@@ -169,9 +273,59 @@
     margin-bottom:10px;
   }
 
+  /* three outputs converging into the Drive archive */
+  .converge{
+    width:100%;
+    max-width:900px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    position:relative;
+    height:44px;
+  }
+  .converge::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:16.6667%;
+    right:16.6667%;
+    height:2px;
+    background:var(--line);
+  }
+  .converge-cell{position:relative;}
+  .converge-cell::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    width:2px;
+    height:100%;
+    background:var(--line);
+    transform:translateX(-50%);
+  }
+
+  .archive{
+    max-width:340px;
+    border-style:dashed;
+    border-color:var(--line);
+    background:#fbfbfe;
+  }
+  .archive h3{justify-content:center;}
+  .archive .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+    background:var(--accent-soft);
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+
   .feedback{
     margin-top:36px;
-    max-width:620px;
+    max-width:660px;
     width:100%;
     text-align:center;
     border:1.5px dashed var(--line);
@@ -219,6 +373,15 @@
   }
 
   @media (max-width:760px){
+    .inputs-row{
+      grid-template-columns:1fr;
+      max-width:340px;
+      row-gap:16px;
+      padding-bottom:0;
+    }
+    .inputs-row::after{display:none;}
+    .input-cell::after{position:static;display:block;width:2px;height:24px;margin:6px auto 0;transform:none;}
+
     .outputs-row{
       grid-template-columns:1fr;
       max-width:340px;
@@ -228,12 +391,58 @@
     .outputs-row::before{display:none;}
     .output-cell::before{top:-40px;height:40px;}
     .output-cell::after{top:-2px;}
+
+    .converge{
+      grid-template-columns:1fr;
+      max-width:340px;
+      height:auto;
+      row-gap:0;
+    }
+    .converge::after{display:none;}
+    .converge-cell::before{position:static;display:block;height:20px;margin:0 auto;}
   }
 </style>
 </head>
 <body>
 
+  <!-- shared tool icon definitions -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="icon-sheets" viewBox="0 0 48 48">
+        <path d="M10 3h20l10 10v30a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#0F9D58"/>
+        <path d="M30 3l10 10H30z" fill="#0b7d45"/>
+        <rect x="14" y="19" width="20" height="17" rx="1.5" fill="#ffffff"/>
+        <path d="M14 25.3h20M14 30.7h20M21.3 19v17M26.7 19v17" stroke="#0F9D58" stroke-width="1.4"/>
+      </symbol>
+      <symbol id="icon-docs" viewBox="0 0 48 48">
+        <path d="M10 3h20l10 10v30a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#4285F4"/>
+        <path d="M30 3l10 10H30z" fill="#2a5db0"/>
+        <rect x="14" y="20" width="20" height="2.2" rx="1.1" fill="#ffffff"/>
+        <rect x="14" y="25.4" width="20" height="2.2" rx="1.1" fill="#ffffff"/>
+        <rect x="14" y="30.8" width="13" height="2.2" rx="1.1" fill="#ffffff"/>
+      </symbol>
+      <symbol id="icon-gmail" viewBox="0 0 48 48">
+        <rect x="4" y="10" width="40" height="30" rx="3" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+        <path d="M6 12l18 15L42 12" fill="none" stroke="#EA4335" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-drive" viewBox="0 0 48 48">
+        <polygon points="19,4 29,4 44,30 34,30" fill="#00AC47"/>
+        <polygon points="19,4 4,30 9,39 24,13" fill="#FFBA00"/>
+        <polygon points="9,39 39,39 44,30 14,30" fill="#4285F4"/>
+      </symbol>
+      <symbol id="icon-appsscript" viewBox="0 0 48 48">
+        <rect x="4" y="4" width="40" height="40" rx="9" fill="url(#scriptGrad)"/>
+        <path d="M17 18l-6 6 6 6M31 18l6 6-6 6M27 15l-6 18" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <linearGradient id="scriptGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4338ca"/>
+          <stop offset="1" stop-color="#4f46e5"/>
+        </linearGradient>
+      </symbol>
+    </defs>
+  </svg>
+
   <header>
+    <img class="brand-logo" src="assets/shikshagraha-logo.png" alt="Shikshagraha">
     <span class="eyebrow">Shikshagraha Movement</span>
     <h1>Ecosystem Architecture Automation Plan</h1>
     <p>Partner Engagement Pilot — how partner activity flows into one tracker, and back out as minutes, reports, and nudges.</p>
@@ -242,15 +451,37 @@
   <div class="wrap">
     <div class="flow">
 
+      <div class="inputs-row">
+        <div class="input-cell"><div class="node input-node">Partner Meetings</div></div>
+        <div class="input-cell"><div class="node input-node">Site Visits</div></div>
+        <div class="input-cell"><div class="node input-node">Email Updates</div></div>
+      </div>
+
       <div class="node staged">
         <h2>Staged Partner Model</h2>
         <p>Partners move through defined engagement stages</p>
+        <div class="stage-stepper">
+          <span class="pill">Identified</span><span class="sep">→</span>
+          <span class="pill">Engaged</span><span class="sep">→</span>
+          <span class="pill">Piloting</span><span class="sep">→</span>
+          <span class="pill">Scaling</span>
+        </div>
+        <div class="tool-flow">
+          <div class="tool-step">
+            <svg class="tool-icon" aria-hidden="true"><use href="#icon-sheets"/></svg>
+            <span>Tracked in Sheets</span>
+          </div>
+        </div>
       </div>
 
       <div class="connector arrow"></div>
 
       <div class="node tracker">
-        <h2>CSO Tracker</h2>
+        <div class="automation-badge">
+          <svg class="tool-icon-sm" aria-hidden="true"><use href="#icon-appsscript"/></svg>
+          Automated with Apps Script
+        </div>
+        <h2><svg class="tool-icon-sm" aria-hidden="true"><use href="#icon-sheets"/></svg>CSO Tracker</h2>
         <p>Single source of truth</p>
       </div>
 
@@ -260,6 +491,13 @@
             <span class="tag">Auto-sent</span>
             <h3>Meeting Minutes</h3>
             <p>Sent automatically after every meeting</p>
+            <div class="tool-flow">
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-sheets"/></svg><span>Sheet</span></div>
+              <span class="mini-arrow">→</span>
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-docs"/></svg><span>Docs</span></div>
+              <span class="mini-arrow">→</span>
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-gmail"/></svg><span>Gmail</span></div>
+            </div>
           </div>
         </div>
         <div class="output-cell">
@@ -267,6 +505,13 @@
             <span class="tag">Monthly</span>
             <h3>Monthly Report</h3>
             <p>New partners, stage movement, next steps</p>
+            <div class="tool-flow">
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-sheets"/></svg><span>Sheet</span></div>
+              <span class="mini-arrow">→</span>
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-docs"/></svg><span>Docs</span></div>
+              <span class="mini-arrow">→</span>
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-gmail"/></svg><span>Gmail</span></div>
+            </div>
           </div>
         </div>
         <div class="output-cell">
@@ -274,12 +519,31 @@
             <span class="tag">Ongoing</span>
             <h3>Nudges</h3>
             <p>What's next, who's gone quiet</p>
+            <div class="tool-flow">
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-sheets"/></svg><span>Sheet</span></div>
+              <span class="mini-arrow">→</span>
+              <div class="tool-step"><svg class="tool-icon" aria-hidden="true"><use href="#icon-gmail"/></svg><span>Gmail</span></div>
+            </div>
           </div>
         </div>
       </div>
 
+      <div class="converge">
+        <div class="converge-cell"></div>
+        <div class="converge-cell"></div>
+        <div class="converge-cell"></div>
+      </div>
+
+      <div class="connector arrow"></div>
+
+      <div class="node archive">
+        <span class="tag">Archived</span>
+        <h3><svg class="tool-icon-sm" aria-hidden="true"><use href="#icon-drive"/></svg>Google Drive</h3>
+        <p>Every minute, report, and nudge is filed for the record</p>
+      </div>
+
       <div class="feedback">
-        <strong>↺ Feedback loop —</strong> Minutes, Reports, and Nudges all feed updates back into the CSO Tracker, keeping it the single source of truth.
+        <strong>↺ Feedback loop —</strong> Minutes, Reports, and Nudges all feed status updates back into the CSO Tracker sheet, keeping it the single source of truth.
       </div>
 
     </div>
